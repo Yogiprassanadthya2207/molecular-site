@@ -527,6 +527,31 @@ body:has(#stk.p2stk){padding-bottom:88px}
 .sun .sub2{background:#a85500;color:#fff;font-weight:800;font-size:15px;padding:12px 22px;border-radius:999px}
 @media(max-width:700px){.sl.img .slf.sun{aspect-ratio:1/1;grid-template-columns:.8fr 1.2fr;gap:6px;padding:0 12px 0 6px}.sun .sut{height:88%}.sun .suh{font-size:clamp(34px,10.5vw,46px)}.sun .sus{font-size:12.5px}.sl.img .slf.sun .sul{height:40px}.sun .sup{font-size:16px}.sun .sup i{display:block;margin:0}.sun .sub2{font-size:13px;padding:10px 16px}.sun .suk{font-size:10px;padding:5px 9px}}
 .sl.img .slf.sun .sul{mix-blend-mode:multiply}
+
+.wrap .card h3{height:auto;min-height:88px}.wrap .card h3 a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;padding:0;min-height:0;line-height:22px}
+
+.p2 .p2opts{display:flex;flex-direction:column;gap:16px;overflow:visible;margin:0;padding:12px 0 4px;scroll-snap-type:none}
+.p2 .p2opts .p2o{flex:none;width:100%;max-width:none;min-width:0;display:grid;grid-template-columns:1fr auto;grid-template-areas:"h p" "l p";column-gap:12px;row-gap:2px;align-items:center;text-align:left;padding:14px}
+.p2 .p2o .p2h{grid-area:h}.p2 .p2o .p2l{grid-area:l;margin:0;padding-left:28px}
+.p2 .p2o .p2p{grid-area:p;display:flex;flex-direction:column;align-items:flex-end;gap:2px;margin:0}
+.p2sum{display:flex;flex-direction:column;justify-content:center;text-align:left;line-height:1.25;min-width:0}
+.p2sum small{font-size:12px;color:#555}.p2sum b{font-size:18px}
+@media(max-width:700px){.p2sum{flex:0 0 100%;flex-direction:row;justify-content:space-between;align-items:center}#stk.p2stk,#stk.p2stk>*{flex-wrap:wrap}}
+.p2 .p2opts[data-cards]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.p2 .p2opts[data-cards] .p2o{display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px 4px 10px;gap:4px}
+.p2 .p2opts[data-cards] .p2tag{left:50%;transform:translateX(-50%);white-space:nowrap;letter-spacing:0;padding:3px 7px;font-size:9px}
+.p2 .p2opts[data-cards] .p2r{display:none}
+.p2 .p2opts[data-cards] .p2p{align-items:center;text-align:center}
+.p2 .p2opts[data-cards] .p2l{padding:0}
+.p2 .p2opts[data-cards] .p2o[data-k=combo]{grid-column:1/-1;order:1;display:grid;grid-template-columns:1fr auto;text-align:left;align-items:center;padding:14px}
+.p2 .p2opts[data-cards] [data-k=combo] .p2tag{left:14px;transform:none}
+.p2 .p2opts[data-cards] [data-k=combo] .p2p{align-items:flex-end}
+.p2nudge{margin:4px 0 0;min-height:20px;font-size:13px;font-weight:600;text-align:center;color:var(--g)}
+.p2buy{display:flex;gap:10px;margin-top:6px}
+.p2buy .btn{flex:1 1 0;min-width:0;padding:0 6px;white-space:nowrap;height:50px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;border:2px solid var(--o);border-radius:12px;font-size:15px}
+.p2buy .btn.ghost{background:#fff;color:var(--od)}
+.p2offer{margin:8px 0 0;text-align:center;font-size:13px;color:var(--mute)}
+#stk.p2stk.p2hide{display:none}
 </style></head><body><div id="hdrwrap"></div><main id="app"></main><div id="ftrwrap"></div>
 <script>
 /* ===== IMAGE SLOTS =====================================================
@@ -818,7 +843,7 @@ window.addToCart=add;
 const stars=p=>p.rating?`<div class="stars">★★★★★ <span>${p.rating} (${p.reviews.toLocaleString('en-IN')}<span class="rw"> reviews</span>)</span></div>`:'';
 const pct=p=>p.mrp?Math.round((1-p.price/p.mrp)*100):0;
 const priceH=p=>`<div class="price">${p.variants?'<small style="font-size:12px;font-weight:600;color:var(--mute)">From </small>':''}${rs(p.price)}${p.mrp?`<s>${rs(p.mrp)}</s><span class="off">Save ${rs(p.mrp-p.price)}</span>`:''}</div>`;
-const HOOK={'sunscreen-spf-50':'SPF 50+ PA++++ that wears light. Proven in the lab.','vitamin-c-serum':'Encapsulated 10% Vitamin C for brighter-looking, even-toned skin.','niacinamide-serum':'Encapsulated 10% Niacinamide for oil control and breakout-prone skin.','vitamin-c-glow-face-wash':'A Vitamin C wash for a brighter-looking start to your routine.','salicylic-acid-face-wash':'Encapsulated 2% Salicylic Acid for oily, breakout-prone skin.','complete-care-kit':'Five actives. One routine. Half the price.','glow-and-protect-combo':'Brighten in the morning. Protect before you step out.','treat-and-protect-combo':'Treat breakouts. Protect from the sun. One order.','anti-acne-kit':'Four actives built for breakout-prone skin.','skin-brightening-kit':'Three actives for brighter-looking skin.','molecular-patches':'Spot the spot. Patch it. Leave it alone.'};
+const HOOK={'sunscreen-spf-50':'SPF 50+ PA++++ that wears light. Proven in the lab.','vitamin-c-serum':'Brighter, even-toned skin with 10% Vitamin C','niacinamide-serum':'Control oil and acne with 10% Niacinamide','vitamin-c-glow-face-wash':'A brighter-looking cleanse with Vitamin C','salicylic-acid-face-wash':'For oily, acne-prone skin, with 2% Salicylic Acid','complete-care-kit':'5 products for Rs. 999. Save Rs. 1,096','glow-and-protect-combo':'Brighten in the morning. Protect before you step out.','treat-and-protect-combo':'Treat breakouts. Protect from the sun. One order.','anti-acne-kit':'Four actives built for breakout-prone skin.','skin-brightening-kit':'Three actives for brighter-looking skin.','molecular-patches':'36 patches to target spots'};
 const LIVEPCT={'vitamin-c-glow-face-wash':8,'salicylic-acid-face-wash':8,'skin-brightening-kit':19};
 const cardPct=p=>{if(p.variants){const m=Math.max(...p.variants.map(v=>v.mrp?Math.round((1-v.price/v.mrp)*100):0));return m}return LIVEPCT[p.slug]??pct(p)};
 const cardPrice=p=>{if(p.variants){const l=p.variants[p.variants.length-1],n=+(l.n.match(/\d+/)||[1])[0],ea=Math.round(l.price/n);return `<div class="cp"><div class="cpr"><b>${rs(p.price)}</b></div><div class="cs">Buy ${n} for ${rs(l.price)} <i>(${rs(ea)} each)</i></div></div>`}
@@ -829,7 +854,7 @@ function shell(){
  const cur=ROUTE.name;
  $('#hdr').outerHTML=`<div class="top"><a id="ann" href="#/shop"></a></div><header class="site"><div class="wrap nav"><a class="logo" href="#/"><b>M</b><span>MOLECULAR<small>COMPANY</small></span></a><nav id="nv">${pages.map(([h,l])=>`<a href="#/${h=='home'?'':h}" class="${h===cur?'on':''}">${l}</a>`).join('')}</nav><button class="srchbtn" id="sbtn" aria-label="Search products"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="lbl">Search</span></button><a class="cartbtn" href="#/cart" aria-label="Open cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="lbl">Cart</span><span class="cartn">0</span></a><button class="burger" aria-label="Menu" >☰</button></div></header>`;
  $('#ftr').outerHTML=`<footer class="site"><div class="wrap"><div class="cols"><div><div class="logo" style="color:#fff"><b>M</b><span>MOLECULAR<small>COMPANY</small></span></div><p>Formula First. Everything Else Second.</p></div><div><h4>SHOP</h4><a href="#/shop">Shop All</a><a href="#/shop?cat=Sunscreens">Sunscreens</a><a href="#/shop?cat=Serums">Serums</a><a href="#/shop?cat=Face Washes">Face Washes</a><a href="#/shop?cat=Kits and Combos">Bundles</a></div><div><h4>HELP</h4><a href="#/track">Track Order</a><a href="#/contact">Contact us</a><a href="#">Shipping Policy</a><a href="#">Refund Policy</a></div><div><h4>CONTACT</h4><p>BTM VENTURES PVT LTD<br>info@molecularcompany.com<br>CIN U24100TG2022PTC165997<br>Plot no 172, 5th Floor, Phase II, Ratnam Chambers, Kavuri Hills, Madhapur, Hyderabad, Telangana 500081</p></div></div><div class="legal"><span>Terms of Service</span><span>Privacy Policy</span><span>Shipping Policy</span><span>Refund Policy</span><span>© 2026 Molecular Company</span></div></div></footer>`;
- const ANN=[['Free shipping + Extra 5% off on prepaid orders','#/shop'],['Sunscreen Pack of 3: Rs. 699, just Rs. 233 a tube','#/product?p=sunscreen-spf-50&v=2'],['Complete Care Kit: 5 actives for Rs. 999 (was Rs. 1,999)','#/product?p=complete-care-kit'],['Glow & Protect Duo: serum plus sunscreen, Rs. 699','#/product?p=glow-and-protect-combo'],['Encapsulated 10% Vitamin C Face Serum, 30ml: Rs. 449','#/product?p=vitamin-c-serum']];
+ const ANN=[['Free shipping + Extra 5% off on prepaid orders','#/shop'],['Sunscreen Pack of 3: Rs. 699, just Rs. 233 each','#/product?p=sunscreen-spf-50&v=2'],['Complete Care Kit: 5 actives for Rs. 999 (was Rs. 1,999)','#/product?p=complete-care-kit'],['Glow & Protect Duo: serum plus sunscreen, Rs. 699','#/product?p=glow-and-protect-combo'],['Encapsulated 10% Vitamin C Face Serum, 30ml: Rs. 449','#/product?p=vitamin-c-serum']];
  clearInterval(window._ai);let ai=0;const a=$('#ann');const show=()=>{a.textContent=ANN[ai][0];a.href=ANN[ai][1]};show();window._ai=setInterval(()=>{ai=(ai+1)%ANN.length;show()},3500);
  $('#sbtn').onclick=openSearch;$('.burger').onclick=openMenu;$('.cartbtn').onclick=e=>{if(typeof ROUTE!=='undefined'&&ROUTE.name==='cart')return;e.preventDefault();openCart()};
  if(!$('#hlb')){const b=document.createElement('button');b.id='hlb';b.className='hlb';b.setAttribute('aria-label','Open helper chat');b.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Help</span>';b.onclick=openHelper;document.body.appendChild(b)}
@@ -848,7 +873,7 @@ const fmt=n=>'Rs. '+(n%1?n.toFixed(2):n.toLocaleString('en-IN'));
 function upsellH(c){
  const sun=c.find(i=>i.s==='sunscreen-spf-50'&&(i.v||0)<2&&i.q===1);
  if(sun){const sp=find('sunscreen-spf-50'),v=sun.v||0,nx=sp.variants[v+1];
-  return `<div class="ups"><b>Stock up and save</b><p>Make it a ${nx.n} for ${rs(nx.price)}. That is just ${rs(nx.price-sp.variants[v].price)} more for ${v===0?'a second tube':'a third tube'}.</p><button class="btn sm" data-up="${v+1}">Upgrade to ${nx.n}</button></div>`}
+  return `<div class="ups"><b>Stock up and save</b><p>Make it a ${nx.n} for ${rs(nx.price)}. That is just ${rs(nx.price-sp.variants[v].price)} more for the ${v===0?'Pack of 2':'Pack of 3'}.</p><button class="btn sm" data-up="${v+1}">Upgrade to ${nx.n}</button></div>`}
  const have=new Set(c.map(i=>i.s));let t=null;
  for(const i of c){const x=PAIR[i.s];if(x&&!have.has(x)){t=find(x);break}}
  if(!t&&!c.some(i=>find(i.s).cat==='Kits and Combos')&&!have.has('sunscreen-spf-50'))t=find('sunscreen-spf-50');
@@ -938,7 +963,7 @@ const carouselH=S=>{const SL=window.SLOTS||{};const B=[
  const k=find('complete-care-kit'),off=k&&k.mrp?Math.round((1-k.price/k.mrp)*100):50;
  if(window.SUN_D)B.unshift({href:'#/product?p=sunscreen-spf-50',label:'Sunscreen SPF 50+ PA++++. Broad spectrum, lightweight gel',d:window.SUN_D,m:window.SUN_M,bg:'#c96500'});
  if(window.SALEBAN)B.unshift({sale:1,href:'#/product?p=complete-care-kit',label:`Sale: ${off}% off the Complete Care Kit, Rs. ${k.price} instead of Rs. ${k.mrp}`});
- return `<div class="slc" id="slc" tabindex="-1">${B.map((x,i)=>{if(x.sun)return `<div class="sl img" role="group" aria-roledescription="slide" aria-label="${i+1} of ${B.length}"><a class="slf sun" href="${x.href}" aria-label="${x.label}"><div class="sut"><img src="${window.SUNB.tube}" alt="Molecular Company Sunscreen SPF 50+ PA++++ tube"></div><div class="suc"><span class="suk">TOP SELLER</span><b class="suh">SPF 50+ <em>PA++++</em></b><p class="sus">Broad spectrum. UVA, UVB and blue light protection.</p><img class="sul" src="${window.SUNB.seals}" alt="SPF 50 PA++++ and In-vivo tested seals"><p class="sup"><b>Pack of 3: ${rs(699)}</b> <i>${rs(233)} a tube</i></p><span class="sub2">Shop sunscreen &rarr;</span></div></a></div>`;
+ return `<div class="slc" id="slc" tabindex="-1">${B.map((x,i)=>{if(x.sun)return `<div class="sl img" role="group" aria-roledescription="slide" aria-label="${i+1} of ${B.length}"><a class="slf sun" href="${x.href}" aria-label="${x.label}"><div class="sut"><img src="${window.SUNB.tube}" alt="Molecular Company Sunscreen SPF 50+ PA++++ tube"></div><div class="suc"><span class="suk">TOP SELLER</span><b class="suh">SPF 50+ <em>PA++++</em></b><p class="sus">Broad spectrum. UVA, UVB and blue light protection.</p><img class="sul" src="${window.SUNB.seals}" alt="SPF 50 PA++++ and In-vivo tested seals"><p class="sup"><b>Pack of 3: ${rs(699)}</b> <i>${rs(233)} each</i></p><span class="sub2">Shop sunscreen &rarr;</span></div></a></div>`;
   if(x.sale)return `<div class="sl img" role="group" aria-roledescription="slide" aria-label="${i+1} of ${B.length}"><a class="slf sale${window.SALEBAN_D?' hasd':''}${window.SALEBAN_M?' hasm':''}" href="${x.href}" aria-label="${x.label}">${window.SALEBAN_M?`<img class="sdm" src="${window.SALEBAN_M}" alt="Complete Care Kit 50% off, Rs. 999 instead of Rs. 1,999">`:''}${window.SALEBAN_D?`<img class="sdk" src="${window.SALEBAN_D}" alt="Complete Care Kit 50% off, Rs. 999 instead of Rs. 1,999">`:''}<div class="sbt"><span class="sbc">SALE</span><b class="sbo">${off}% <em>OFF</em></b><p class="sbs">Complete Care Kit<br>5 actives. One routine.</p><p class="sbp"><b>${rs(k.price)}</b> <s>${rs(k.mrp)}</s></p><span class="sbb">Shop the kit &rarr;</span></div><div class="sbx"><img src="${window.SALEBAN}" alt="Complete Care Kit: sunscreen, Vitamin C serum, niacinamide serum and two face washes"></div></a></div>`;
   const d=x.d||x.fb,m=x.m||d;
   return `<div class="sl img" role="group" aria-roledescription="slide" aria-label="${i+1} of ${B.length}" style="background:${x.bg}"><a class="slf${x.d?'':' fb'}" href="${x.href}" aria-label="${x.label}"><picture><source media="(max-width:700px)" srcset="${m}"><img ${i?'loading="lazy" ':''}src="${d}" alt=""></picture></a></div>`}).join('')}</div>
@@ -970,7 +995,7 @@ function bindCarousel(){
  clearInterval(window._sli);window._sli=setInterval(()=>{if(!paused&&!document.hidden&&!touching&&Date.now()>until&&document.contains(c))step(1)},4500)}
 /* ===== Helper chat (rule based, no live agent) ===== */
 const HELP={
- sun:[['Is it right for my skin type?','Yes. The sunscreen is formulated for all skin types and it is dermatologist-tested.'],['How do I apply it?','Apply generously 15 minutes before going out in the sun. Reapply every 2–3 hours, and after sweating or swimming.'],['What is in it?','5% Niacinamide, 3% Panthenol, 3% Licorice and 1% Birch Sap. The complete ingredient list is printed on the pack.'],['How is it tested?','UVA protection is tested in-vivo in the USA to ISO 24442, and water resistance to ISO 16217. The lab reports are on the product page.'],['Prices and packs',`1 tube ${rs(399)}, Pack of 2 ${rs(499)}, Pack of 3 ${rs(699)} (${fmt(233)} a tube).`]]};
+ sun:[['Is it right for my skin type?','Yes. The sunscreen is formulated for all skin types and it is dermatologist-tested.'],['How do I apply it?','Apply generously 15 minutes before going out in the sun. Reapply every 2–3 hours, and after sweating or swimming.'],['What is in it?','5% Niacinamide, 3% Panthenol, 3% Licorice and 1% Birch Sap. The complete ingredient list is printed on the pack.'],['How is it tested?','UVA protection is tested in-vivo in the USA to ISO 24442, and water resistance to ISO 16217. The lab reports are on the product page.'],['Prices and packs',`Pack of 1 ${rs(399)}, Pack of 2 ${rs(499)}, Pack of 3 ${rs(699)} (${fmt(233)} a tube).`]]};
 function closeHelper(){const d=$('#hp');if(d)d.remove()}
 function openHelper(){
  if($('#hp')){closeHelper();return}
@@ -1015,7 +1040,7 @@ home1(){
  <div class="trust2"><div class="wrap" tabindex="0" role="group" aria-label="Certifications and testing"><span>SPF 50 PA++++</span><span>In-vivo tested · ISO 24442</span><span>Water resistance · ISO 16217</span><span>Dermatologist-tested</span><span>All skin types</span></div></div>
  <section id="concern"><div class="wrap"><div class="sh"><h2>Shop by concern</h2><p class="sub">Pick the goal. We will show you the formula.</p></div><div class="three">${con.map(c=>`<a class="ctile" href="#/shop?concern=${c[0]}"><div class="cimg"><img loading="lazy" src="${c[3]}" alt=""></div><div class="ct"><h3>${c[1]}</h3><p>${c[2]}</p><b class="lnk">Shop now →</b></div></a>`).join('')}</div></div></section>
  <section class="alt"><div class="wrap"><div class="sh"><h2>Bestsellers</h2><p class="sub">Our top-rated formulas, backed by thousands of customer reviews.</p></div><div class="grid">${best.map(card).join('')}</div><p class="ctr"><a class="btn dark" href="#/shop">Shop all products</a></p></div></section>
- <section class="band"><div class="wrap dealg"><div><p class="eyebrow lt">STOCK UP AND SAVE</p><h2>Three tubes. Rs.&nbsp;699.</h2><p class="lead lt">That is Rs. 233 a tube instead of Rs. 399, so you save Rs. 498. Sunscreen only works when you reapply it every 2 hours, so keep one in every bag.</p><a class="btn light big" href="#/product?p=sunscreen-spf-50&v=2">Get the Pack of 3</a></div><div class="dimg"><img loading="lazy" src="${S('deal',find('sunscreen-spf-50').images[0])}" alt="Molecular Sunscreen SPF 50+"></div></div></section>
+ <section class="band"><div class="wrap dealg"><div><p class="eyebrow lt">STOCK UP AND SAVE</p><h2>Pack of 3. Rs.&nbsp;699.</h2><p class="lead lt">That is Rs. 233 each instead of Rs. 399, so you save Rs. 498. Sunscreen only works when you reapply it every 2 hours, so keep one in every bag.</p><a class="btn light big" href="#/product?p=sunscreen-spf-50&v=2">Get the Pack of 3</a></div><div class="dimg"><img loading="lazy" src="${S('deal',find('sunscreen-spf-50').images[0])}" alt="Molecular Sunscreen SPF 50+"></div></div></section>
  <section><div class="wrap"><div class="sh"><h2>Proof you can check</h2><p class="sub">Independent lab reports and what customers say. Tap a report to enlarge it.</p></div>
   <div class="proofg"><div class="reports"><button class="zoom" data-z="${S('report_spf',H[4])}"><img loading="lazy" src="${S('report_spf',H[4])}" alt="SPF lab report"><span>SPF lab report</span></button><button class="zoom" data-z="${S('report_uva',H[5])}"><img loading="lazy" src="${S('report_uva',H[5])}" alt="UVA lab report"><span>UVA lab report</span></button></div>
   <div class="rates"><h3>Rated by customers</h3>${[['Sunscreen SPF 50+',4.8,1226,'sunscreen-spf-50'],['Encapsulated 10% Vitamin C Face Serum, 30ml',4.7,560,'vitamin-c-serum'],['Molecular Patches',5.0,2141,'molecular-patches']].map(r=>`<a href="#/product?p=${r[3]}"><span>${r[0]}</span><span class="stars">★★★★★ <b>${r[1]}</b> <span>(${r[2].toLocaleString('en-IN')})</span></span></a>`).join('')}<p class="note">Ratings as shown on each product page.</p></div></div>
@@ -1085,21 +1110,21 @@ product(){
  const mk=o=>{o.save=o.mrp&&o.mrp>o.price?Math.round((1-o.price/o.mrp)*100):0;OPT.push(o)};
  if(sun){
   const V=p.variants;
-  mk({k:'v1',tag:'Most popular',cls:'pop',name:'Buy 2 Sunscreen Combo',items:[{s:p.slug,v:1}],price:V[1].price,mrp:V[1].mrp,line:`${fmt(V[1].price/100)} per gram · ${fmt(V[1].price/2)} a tube`});
+  mk({k:'v0',tag:'Trial',cls:'trial',name:'Pack of 1',items:[{s:p.slug,v:0}],price:V[0].price,mrp:V[0].mrp,line:`${rs(399)} each`});
+  mk({k:'v1',tag:'Most popular',cls:'pop',name:'Pack of 2',items:[{s:p.slug,v:1}],price:V[1].price,mrp:V[1].mrp,line:`${fmt(V[1].price/2)} each`});
   if(COMBO)mk({k:'combo',tag:'Skin care routine',cls:'hot',name:COMBO.name,items:[{s:COMBO.slug,v:0}],price:COMBO.price,mrp:COMBO.mrp,line:'Sunscreen + Encapsulated Vitamin C Serum'});
-  mk({k:'v2',tag:'Best value',cls:'val',name:'Pack of 3 Sunscreen',items:[{s:p.slug,v:2}],price:V[2].price,mrp:V[2].mrp,line:`${fmt(V[2].price/150)} per gram · ${fmt(V[2].price/3)} a tube`});
-  mk({k:'v0',tag:'Trial',cls:'trial',name:'Pack of 1 Sunscreen',items:[{s:p.slug,v:0}],price:V[0].price,mrp:V[0].mrp,line:`${fmt(V[0].price/50)} per gram · 1 tube`});
+  mk({k:'v2',tag:'Best value',cls:'val',name:'Pack of 3',items:[{s:p.slug,v:2}],price:V[2].price,mrp:V[2].mrp,line:`${rs(Math.round(V[2].price/3))} each`});
  }else if(p.variants){
   p.variants.forEach((x,i)=>mk({k:'v'+i,tag:i===p.variants.length-1?'Best value':'',cls:'val',name:x.n,items:[{s:p.slug,v:i}],price:x.price,mrp:x.mrp,line:i?`${fmt(x.price/(i+1))} a unit`:'1 unit'}));
  }else{
   mk({k:'one',tag:p.cat==='Kits and Combos'?'Kit':'',cls:'pop',name:p.name,items:[{s:p.slug,v:0}],price:p.price,mrp:p.mrp,line:p.tag||''});
   if(SUN&&p.cat!=='Sunscreens'&&p.cat!=='Kits and Combos'){
    const sp=SUN.variants[1];
-   mk({k:'plus',tag:'Complete the routine',cls:'hot',name:p.name+' + Sunscreen Pack of 2',items:[{s:p.slug,v:0},{s:SUN.slug,v:1}],price:p.price+sp.price,mrp:(p.mrp||p.price)+sp.mrp,line:'Your active + daily SPF 50+ protection'});
+   mk({k:'plus',tag:'Complete the routine',cls:'hot',name:'Add Sunscreen Pack of 2',items:[{s:p.slug,v:0},{s:SUN.slug,v:1}],price:p.price+sp.price,mrp:(p.mrp||p.price)+sp.mrp,line:'Your active + daily SPF 50+ protection'});
   }
  }
  let sel=0;const qv=QS().get('v');
- if(sun){const want=qv==null?'v1':({'0':'v0','1':'v1','2':'v2'}[qv]||'v1');sel=Math.max(0,OPT.findIndex(o=>o.k===want))}
+ if(sun){const want=qv==null?'v0':({'0':'v0','1':'v1','2':'v2'}[qv]||'v0');sel=Math.max(0,OPT.findIndex(o=>o.k===want))}
  else if(p.variants&&qv!=null)sel=Math.max(0,Math.min(OPT.length-1,+qv||0));
 
  /* ---------- gallery ---------- */
@@ -1118,7 +1143,7 @@ product(){
  const thumbH=(x,i)=>`<button type="button" class="p2th${i?'':' on'}" data-i="${i}" aria-label="View ${i+1}">${x.t==='img'?`<img loading="lazy" src="${x.src}" alt="">`:x.t==='vid'?'<span>▶</span>':'<span>↔</span>'}</button>`;
 
  /* ---------- option cards ---------- */
- const optH=()=>OPT.map((o,i)=>`<button type="button" class="p2o${i===sel?' on':''}" data-i="${i}" role="radio" aria-checked="${i===sel}">${o.tag?`<span class="p2tag ${o.cls}">${o.tag}</span>`:''}<span class="p2h"><i class="p2r"></i><b>${esc(o.name)}</b></span><span class="p2p"><strong>${rs(o.price)}</strong>${o.mrp&&o.mrp>o.price?`<s>${rs(o.mrp)}</s>`:''}${o.save?`<em>Save ${o.save}%</em>`:''}</span><span class="p2l">${o.line}</span></button>`).join('');
+ const optH=()=>OPT.map((o,i)=>`<button type="button" class="p2o${i===sel?' on':''}" data-i="${i}" data-k="${o.k}" role="radio" aria-checked="${i===sel}">${o.tag?`<span class="p2tag ${o.cls}">${o.tag}</span>`:''}<span class="p2h"><i class="p2r"></i><b>${esc(o.name)}</b></span><span class="p2p"><strong>${rs(o.price)}</strong>${o.mrp&&o.mrp>o.price?`<s>${rs(o.mrp)}</s>`:''}${o.save?`<em>${sun&&o.k!=='combo'?o.save+'% off':'Save '+rs(o.mrp-o.price)}</em>`:''}</span><span class="p2l">${o.line}</span></button>`).join('');
 
  /* ---------- below-the-fold blocks (sunscreen) ---------- */
  const glance=`<section class="p2sec"><h2>At a glance</h2><div class="p2gl"><div><i>💧</i><b>Gel</b><small>Texture</small></div><div><i>✨</i><b>Light gel</b><small>Finish</small></div><div><i>🧴</i><b>All skin types</b><small>Skin type</small></div><div><i>⏱️</i><b>Every 2–3 hrs</b><small>Reapply</small></div></div></section>`;
@@ -1148,8 +1173,11 @@ product(){
  <div class="p2cols"><div class="p2g"><div class="p2car">${sun?'<div class="p2pills"><span>SPF 50+ PA++++</span><span>No white cast</span></div>':''}<div class="p2cnt" id="p2cnt">1 / ${slides.length}</div><div class="p2tr" id="p2tr">${slides.map(slideH).join('')}</div></div><div class="p2dots" id="p2dots">${slides.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div><div class="p2thumbs" id="p2thumbs">${slides.map(thumbH).join('')}</div></div>
  <div class="p2i"><div class="p2prf">${p.rating?`<span class="stars">★</span> <b>${p.rating}</b> <span>(${p.reviews.toLocaleString('en-IN')})</span> <i>|</i> <a href="#reviews" id="p2j">${sun?'5L+ Units Sold':'See reviews'} ›</a>`:''}</div>
  <div class="p2tt"><h1>${p.name}</h1><button type="button" class="p2sh" id="p2sh" aria-label="Share">⤴</button></div>
- <p class="p2sub">${sun?'<b>Lightweight Gel</b> • No White Cast • Sulphate &amp; Paraben-Free':(HOOK[p.slug]||p.tag)}</p>
- <p class="p2lbl">Choose your ${OPT.length>1?'pack / combo':'option'} ${OPT.length>1?'<span>(Swipe →)</span>':''}</p><div class="p2opts" id="p2opts" role="radiogroup">${optH()}</div>${OPT.length>1?`<div class="p2dots" id="p2od">${OPT.map((_,i)=>`<i class="${i===sel?'on':''}"></i>`).join('')}</div>`:''}
+ <p class="p2sub">${sun?'SPF 50+ PA++++ with no white cast':(HOOK[p.slug]||p.tag)}</p>
+ <p class="p2lbl">Choose your ${OPT.length>1?'pack / combo':'option'} </p><div class="p2opts" id="p2opts" role="radiogroup"${sun?' data-cards':''}>${optH()}</div>
+  <p class="p2nudge" id="p2nudge" aria-live="polite"></p>
+  <div class="p2buy" id="p2buy"><button type="button" class="btn ghost" id="p2add">Add to cart</button><button type="button" class="btn" id="p2now">Buy now</button></div>
+  <p class="p2offer">Pay online: extra 5% off</p>
  <div class="perks"><span>✓ Free shipping</span><span>✓ Easy returns</span><span>✓ Secure payment</span>${CFG.cod?`<span>✓ Cash on delivery (+${rs(CFG.codFee)})</span>`:''}</div>
  <div class="p2acc"><details${sun?'':' open'}><summary>About this product</summary><p>${p.desc}</p></details>
  <details><summary>Check delivery to your pincode</summary><form class="pin" id="pf"><div><input id="pc" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit pincode" aria-label="Pincode"><button class="btn ghost">Check</button></div><p class="note" id="pm" aria-live="polite"></p></form></details>
@@ -1189,9 +1217,15 @@ product(){
  const bf=$('#bf');if(bf)bf.onsubmit=e=>{e.preventDefault();const k=$('#bc').value.trim().toUpperCase(),d=window.BATCHES[k];$('#bm').textContent=d?`Verified. Batch ${k}: ${d}`:'We could not match that code. Check it and try again, or email info@molecularcompany.com.';trackEvent('batch_verified',{found:!!d})};
  $('#pf').onsubmit=e=>{e.preventDefault();const x=$('#pc').value.trim(),ok=/^[1-9][0-9]{5}$/.test(x);trackEvent('pincode_checked',{valid:ok});$('#pm').style.color=ok?'':'#b42318';$('#pm').textContent=ok?(CFG.eta?`Delivery to ${x}: ${CFG.eta}.`:`Thanks. We will confirm delivery to ${x} at checkout.`):'Please enter a valid 6-digit pincode.'};
  /* the ONLY Add to cart / Buy now buttons on the page */
- sticky(`<button type="button" class="btn ghost" id="p2a">Add to cart</button><button type="button" class="btn" id="p2b">Buy now</button>`);$('#stk').classList.add('p2stk');
+ sticky(`<div class="p2sum" id="p2sum" aria-live="polite"></div><button type="button" class="btn ghost" id="p2a">Add to cart</button><button type="button" class="btn" id="p2b">Buy now</button>`);$('#stk').classList.add('p2stk');
+ const sum=()=>{const o=OPT[sel];$('#p2sum').innerHTML=`<small>${esc(o.name)}</small><b>${rs(o.price)}</b>`};sum();$('#p2opts').addEventListener('click',sum);
  const go=buy=>{const o=OPT[sel];o.items.forEach((it,i)=>add(it.s,1,it.v,buy||i<o.items.length-1));if(buy)location.hash='#/checkout'};
- $('#p2a').onclick=()=>go(false);$('#p2b').onclick=()=>go(true)},
+ $('#p2a').onclick=()=>go(false);$('#p2b').onclick=()=>go(true);
+  $('#p2add').onclick=()=>go(false);$('#p2now').onclick=()=>go(true);
+  const under=()=>{const o=OPT[sel];$('#p2now').textContent='Buy now · '+rs(o.price);$('#p2nudge').textContent=sun&&o.k==='v0'?`Get the Pack of 2 for just ${rs(OPT.find(x=>x.k==='v1').price-o.price)} more`:''};under();$('#p2opts').addEventListener('click',under);
+  if(window._p2s)removeEventListener('scroll',window._p2s);
+  window._p2s=()=>{const b=$('#p2buy'),k=$('#stk');if(b&&k)k.classList.toggle('p2hide',b.getBoundingClientRect().bottom>0)};
+  addEventListener('scroll',window._p2s,{passive:true});$('#stk').classList.add('p2hide')},
 cart(){
  document.title='Cart – Molecular Company';
  const draw=()=>{const c=get();
