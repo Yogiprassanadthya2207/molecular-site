@@ -578,6 +578,7 @@ body:has(#stk.p2stk){padding-bottom:88px}
 .slc .slf.akit picture{display:block;width:100%;height:100%}
 .slc .slf.akit img{display:block;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important}
 @media(max-width:700px){.slc .slf.akit{background:#fff}.slc .slf.akit picture{height:auto;aspect-ratio:1/1}.slc .slf.akit img{object-position:center top!important}}
+.slc .sl{position:relative}
 </style></head><body><div id="hdrwrap"></div><main id="app"></main><div id="ftrwrap"></div>
 <script>
 /* ===== IMAGE SLOTS =====================================================
@@ -1291,4 +1292,6 @@ function route(){const n=(location.hash.replace(/^#\/?/,'').split('?')[0])||'hom
  $('#hdrwrap').innerHTML='<div id="hdr"></div>';$('#ftrwrap').innerHTML='<div id="ftr"></div>';sticky('');shell();R[ROUTE.name]();window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);route();
 })();
-</script></body></html>
+</script><script>/* one level-1 heading per page, for screen readers and search */
+new MutationObserver(()=>{const a=document.querySelector('#app')||document.querySelector('main');if(!a||a.querySelector('h1,[aria-level="1"]'))return;const h=a.querySelector('h2');if(h)h.setAttribute('aria-level','1')}).observe(document.body,{childList:true,subtree:true});</script>
+</body></html>
