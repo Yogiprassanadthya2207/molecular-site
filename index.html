@@ -784,6 +784,20 @@ html body #dr .kit .qty button{width:30px;min-width:30px;height:32px;padding:0}
 html body #dr .kit .qty span{min-width:18px}
 html body #dr .kit .rm{order:1;margin:0;padding:0}
 html body #dr .kit strong{order:2;margin-left:auto;white-space:nowrap}
+/* audit fixes */
+@media(max-width:899px){
+html body #app .wrap.p2 .p2sl{aspect-ratio:1/.62!important}
+html body #app .wrap.p2 .p2sl img{object-fit:contain}
+html body #app .wrap.p2 h1{font-size:17px!important;line-height:1.3;margin:6px 0 4px!important}
+}
+#app .epick{max-width:420px;margin:10px auto;text-align:left}
+@media(max-width:899px){
+html body #app .wrap.p2 .p2sl{aspect-ratio:1/.55!important}
+html body #app .wrap.empty{padding-left:14px;padding-right:14px}
+html body #app .epick{width:100%;box-sizing:border-box;gap:10px}
+html body #app .epick>div{min-width:0;flex:1}
+html body #app .epick b{font-size:13.5px}
+}
 </style></head><body><div id="hdrwrap"></div><main id="app"></main><div id="ftrwrap"></div>
 <script>
 /* ===== IMAGE SLOTS =====================================================
@@ -859,15 +873,13 @@ window.SLOTS={hero:'',concern_sun:'',concern_acne:'',concern_glow:'',deal:'',rep
   ]
  },
  {
-  "slug": "niacinamide-serum",
+  "slug": "niacinamide-serum", "rating": 5.0, "reviews": 324,
   "name": "Molecular Encapsulated 10% Niacinamide Face Serum, 30 ml",
   "cat": "Serums",
   "concern": "acne",
   "price": 449,
   "mrp": null,
   "badge": "",
-  "rating": null,
-  "reviews": 0,
   "tag": "Encapsulated 10% Niacinamide for acne and oil control",
   "desc": "Niacinamide serum, 30 ml.",
   "images": [
@@ -905,15 +917,13 @@ window.SLOTS={hero:'',concern_sun:'',concern_acne:'',concern_glow:'',deal:'',rep
   ]
  },
  {
-  "slug": "salicylic-acid-face-wash",
+  "slug": "salicylic-acid-face-wash", "rating": 4.8, "reviews": 39,
   "name": "Molecular Encapsulated 2% Salicylic Acid Face Wash, 100 g",
   "cat": "Face Washes",
   "concern": "acne",
   "price": 399,
   "mrp": 438,
   "badge": "Acne care",
-  "rating": null,
-  "reviews": 0,
   "tag": "Encapsulated 2% Salicylic Acid wash for oily, acne-prone skin",
   "desc": "2% Salicylic Acid face wash for oily and acne-prone skin.",
   "images": [
@@ -1077,7 +1087,7 @@ function add(slug,q=1,v=0,quiet){trackEvent('add_to_cart',{item:slug,variant:v,q
 window.addToCart=add;
 const stars=p=>p.rating?`<div class="stars">★★★★★ <span>${p.rating} (${p.reviews.toLocaleString('en-IN')}<span class="rw"> reviews</span>)</span></div>`:'';
 const pct=p=>p.mrp?Math.round((1-p.price/p.mrp)*100):0;
-const priceH=p=>{const d=p.mrp?cardPct(p):0;return `<div class="price">${p.variants?'<small style="font-size:12px;font-weight:600;color:var(--mute)">From </small>':''}${p.mrp?`<s>${rs(p.mrp)}</s> `:''}${rs(p.price)}${d>0?` <span class="off">${d}% off</span>`:''}</div>`};
+const priceH=p=>{const d=p.mrp?(LIVEPCT[p.slug]??pct(p)):0;return `<div class="price">${p.variants?'<small style="font-size:12px;font-weight:600;color:var(--mute)">From </small>':''}${p.mrp?`<s>${rs(p.mrp)}</s> `:''}${rs(p.price)}${d>0?` <span class="off">${d}% off</span>`:''}</div>`};
 const HOOK={'sunscreen-spf-50':'SPF 50+ PA++++ that wears light. Proven in the lab.','vitamin-c-serum':'Brighter, even-toned skin with 10% Vitamin C','niacinamide-serum':'Control oil and acne with 10% Niacinamide','vitamin-c-glow-face-wash':'A brighter-looking cleanse with Vitamin C','salicylic-acid-face-wash':'For oily, acne-prone skin, with 2% Salicylic Acid','complete-care-kit':'5 products for Rs. 999. Save Rs. 1,000','glow-and-protect-combo':'Brighten in the morning. Protect before you step out.','treat-and-protect-combo':'Treat breakouts. Protect from the sun. One order.','anti-acne-kit':'Four actives built for breakout-prone skin.','skin-brightening-kit':'Three actives for brighter-looking skin.','molecular-patches':'36 patches to target spots'};
 const LIVEPCT={'vitamin-c-glow-face-wash':8,'salicylic-acid-face-wash':8,'skin-brightening-kit':19};
 const cardPct=p=>{if(p.variants){const m=Math.max(...p.variants.map(v=>v.mrp?Math.round((1-v.price/v.mrp)*100):0));return m}return LIVEPCT[p.slug]??pct(p)};
@@ -1197,8 +1207,7 @@ const bindCommon=()=>{
  const nl=$('#nl');if(nl)nl.onsubmit=e=>{e.preventDefault();$('#nm').textContent='Thanks! (Demo form: connect it to your email tool before launch.)';e.target.reset()};
  $$('a[href="#concern"]').forEach(a=>a.onclick=e=>{e.preventDefault();openQuiz()})};
 const carouselH=S=>{const SL=window.SLOTS||{};const B=[
- {akit:1,href:'#/product?p=anti-acne-kit',label:'Anti-Acne Kit: 32% off, Rs. 899 instead of Rs. 1,326. Shop now'},
- {href:'#/product?p=complete-care-kit',label:'Complete Care Kit: 5 actives for Rs. 999, was Rs. 1,999',d:SL.ban1,m:SL.ban1m,fb:find('complete-care-kit').images[0],bg:'#fff'},];
+ {akit:1,href:'#/product?p=anti-acne-kit',label:'Anti-Acne Kit: 32% off, Rs. 899 instead of Rs. 1,326. Shop now'},];
  if(window.SUN_D)for(let q=B.length-1;q>=0;q--)if(B[q].fb&&!B[q].d&&/sunscreen/.test(B[q].href))B.splice(q,1);
  const k=find('complete-care-kit'),off=k&&k.mrp?Math.round((1-k.price/k.mrp)*100):50;
  if(window.SUN_D)B.unshift({href:'#/product?p=sunscreen-spf-50',label:'Sunscreen SPF 50+ PA++++. Broad spectrum, lightweight gel',d:window.SUN_D,m:window.SUN_M,bg:'#c96500'});
@@ -1244,7 +1253,7 @@ function openHelper(){
  o.innerHTML=`<div class="hph"><div><b>Molecular helper</b><span>Automated, not a live agent</span></div><button class="dx" aria-label="Close helper" id="hx">×</button></div><div class="hpm" id="hm" aria-live="polite"></div><form class="hpf" id="hf"><input id="hi" placeholder="Ask about sunscreen, orders, prices…" aria-label="Type your question"><button class="btn sm">Send</button></form>`;
  document.body.appendChild(o);
  const m=$('#hm'),say=(t,me)=>{const d=document.createElement('div');d.className='msg'+(me?' me':'');d.innerHTML=t;m.appendChild(d);m.scrollTop=m.scrollHeight},chips=l=>{const d=document.createElement('div');d.className='hch';d.innerHTML=l.map((x,k)=>`<button class="chip" data-k="${k}">${x[0]}</button>`).join('');m.appendChild(d);$$('.chip',d).forEach((b,k)=>b.onclick=()=>{d.remove();l[k][1]()});m.scrollTop=m.scrollHeight};
- const menu=()=>chips([['Find my routine',()=>{say('Find my routine',1);routine()}],['Sunscreen questions',()=>{say('Sunscreen questions',1);sunQ()}],['Acne help',()=>{say('Acne help',1);say('For breakouts and oil, start with the <a href="#/shop?concern=acne">acne and oil control range</a>. The Encapsulated 2% Salicylic Acid Face Wash, 100 g is a good first step. For persistent acne, please see a dermatologist.');menu()}],['Glow and even tone',()=>{say('Glow and even tone',1);say('Try the <a href="#/shop?concern=glow">glow range</a>, led by the Encapsulated 10% Vitamin C Face Serum, 30 ml.');menu()}],['Shipping and returns',()=>{say('Shipping and returns',1);say('Free shipping and easy returns. See the <a href="https://molecularcompany.com/policies/refund-policy">Refund Policy</a> in the footer for eligibility and timelines. Payment is secure.');menu()}],['Payment options',()=>{say('Payment options',1);say(`Pay online and save 5%. Cash on delivery is available with a ${rs(CFG.codFee)} fee. EMI appears at checkout on orders of ${rs(CFG.emiMin)} or more.`);menu()}],['Ratings',()=>{say('Ratings',1);say('Sunscreen SPF 50+ is rated 4.8 (1,226 reviews), the Vitamin C Serum 4.7 (560) and Molecular Acne Patches 5.0 (2,141).');menu()}],['Track my order',()=>{say('Track my order',1);say('Open <a href="#/track">Track Order</a> and enter your order number with the email or phone you used at checkout.');menu()}],['Talk to a person',()=>{say('Talk to a person',1);say('Email <a href="mailto:info@molecularcompany.com">info@molecularcompany.com</a> and a person will reply.');menu()}]]);
+ const menu=()=>chips([['Find my routine',()=>{say('Find my routine',1);routine()}],['Sunscreen questions',()=>{say('Sunscreen questions',1);sunQ()}],['Acne help',()=>{say('Acne help',1);say('For breakouts and oil, start with the <a href="#/shop?concern=acne">acne and oil control range</a>. The Encapsulated 2% Salicylic Acid Face Wash, 100 g is a good first step. For persistent acne, please see a dermatologist.');menu()}],['Glow and even tone',()=>{say('Glow and even tone',1);say('Try the <a href="#/shop?concern=glow">glow range</a>, led by the Encapsulated 10% Vitamin C Face Serum, 30 ml.');menu()}],['Shipping and returns',()=>{say('Shipping and returns',1);say('Free shipping. Refund or replacement for wrong, expired, damaged or missing items, raised within 2 days with an unboxing video. See the <a href="https://molecularcompany.com/policies/refund-policy">Refund Policy</a> in the footer for eligibility and timelines. Payment is secure.');menu()}],['Payment options',()=>{say('Payment options',1);say(`Pay online and save 5%. Cash on delivery is available with a ${rs(CFG.codFee)} fee. EMI appears at checkout on orders of ${rs(CFG.emiMin)} or more.`);menu()}],['Ratings',()=>{say('Ratings',1);say('Sunscreen SPF 50+ is rated 4.8 (1,226 reviews), the Vitamin C Serum 4.7 (560) and Molecular Acne Patches 5.0 (2,141).');menu()}],['Track my order',()=>{say('Track my order',1);say('Open <a href="#/track">Track Order</a> and enter your order number with the email or phone you used at checkout.');menu()}],['Talk to a person',()=>{say('Talk to a person',1);say('Email <a href="mailto:info@molecularcompany.com">info@molecularcompany.com</a> and a person will reply.');menu()}]]);
  const RES={sun:[['sunscreen-spf-50',0],['sunscreen-spf-50',2]],acne:[['salicylic-acid-face-wash',0],['anti-acne-kit',0]],glow:[['vitamin-c-serum',0],['skin-brightening-kit',0]],all:[['sunscreen-spf-50',0],['complete-care-kit',0]]};
  const routine=()=>{say('What do you want to work on?');chips([['Daily sun protection','sun'],['Acne and oil control','acne'],['Glow and even tone','glow'],['A full routine','all']].map(c=>[c[0],()=>{say(c[0],1);say('What would you like to buy?');chips([['One product to start with',()=>pick(c[1],0)],[c[1]==='sun'?'A stock-up pack':'A kit, the whole routine',()=>pick(c[1],1)]].map(x=>[x[0],()=>{say(x[0],1);x[1]()}]))}]))};
  const pick=(con,k)=>{const [slug,v]=RES[con][k],p=find(slug),x=p.variants?p.variants[v]:p;say(`<b>${p.name}${p.variants?' – '+x.n:''}</b><br>${rs(x.price)}${x.mrp?` <s>${rs(x.mrp)}</s> Save ${rs(x.mrp-x.price)}`:''}`);chips([['Add to cart',()=>{add(slug,1,v)}],['View product',()=>{location.hash='#/product?p='+slug+(v?'&v='+v:'');closeHelper()}],['Start again',()=>{routine()}]])};
@@ -1420,7 +1429,7 @@ product(){
   <div class="p2buy" id="p2buy"><button type="button" class="btn ghost" id="p2add">Add to cart</button><button type="button" class="btn" id="p2now">Buy now</button></div>
   <p class="p2offer">Pay online: extra 5% off</p>
  ${sun?`<div class="p2pf"><button type="button" class="zoom" data-z="${H[4]}"><b>SPF 50+</b><span>after 80 min in water</span><em>See report</em></button><button type="button" class="zoom" data-z="${H[5]}"><b>PA++++</b><span>UVA-PF 18.3, tested on 10 people</span><em>See report</em></button></div>`:''}
- <div class="perks"><span>✓ Free shipping</span><span>✓ Easy returns</span><span>✓ Secure payment</span>${CFG.cod?`<span>✓ Cash on delivery (+${rs(CFG.codFee)})</span>`:''}</div>
+ <div class="perks"><span>✓ Free shipping</span><span>✓ Damaged or wrong item? We replace it</span><span>✓ Secure payment</span>${CFG.cod?`<span>✓ Cash on delivery (+${rs(CFG.codFee)})</span>`:''}</div>
  <div class="p2acc"><details${sun?'':' open'}><summary>About this product</summary><p>${p.desc}</p></details>
  <details><summary>Check delivery to your pincode</summary><form class="pin" id="pf"><div><input id="pc" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit pincode" aria-label="Pincode"><button class="btn ghost">Check</button></div><p class="note" id="pm" aria-live="polite"></p></form></details>
  <details><summary>Returns and refunds</summary><p>See our <a href="https://molecularcompany.com/policies/refund-policy" target="_blank" rel="noopener" style="text-decoration:underline">Refund Policy</a> for eligibility and timelines.</p></details><details><summary>Contact</summary><p>Questions? Write to info@molecularcompany.com.</p></details></div></div></div>
@@ -1471,7 +1480,7 @@ product(){
 cart(){
  document.title='Cart – Molecular Company';
  const draw=()=>{const c=get();
-  if(!c.length){$('#app').innerHTML=`<div class="wrap empty"><h2>Your cart is empty</h2><p>Start with the sunscreen. It is the one our customers rate 4.8.</p><a class="btn" href="#/shop">Shop all</a></div>`;return}
+  if(!c.length){$('#app').innerHTML=`<div class="wrap empty"><h2>Your cart is empty</h2><p>Start with one of these.</p>${['sunscreen-spf-50','vitamin-c-serum','salicylic-acid-face-wash'].map(find).map(t=>`<div class="upi epick"><img src="${t.images[0]}" alt=""><div><a href="#/product?p=${t.slug}"><b>${t.name}</b></a><div class="note">${t.variants?'From ':''}${rs(t.price)}</div></div><button type="button" class="btn sm" data-ux="${t.slug}">Add</button></div>`).join('')}<a class="btn" href="#/shop">Shop all</a></div>`;$$('[data-ux]',$('#app')).forEach(b=>b.onclick=()=>{add(b.dataset.ux,1,0,true);draw()});return}
   const sub=tot(c);
   $('#app').innerHTML=`<section><div class="wrap"><h2>Your cart (${c.reduce((a,b)=>a+b.q,0)} ${c.reduce((a,b)=>a+b.q,0)===1?'item':'items'})</h2><p class="sub ok">Free shipping</p><div class="cart"><div>${c.map((i,k)=>{const p=find(i.s);return`<div class="line"><img src="${p.images[0]}" alt=""><div><a href="#/product?p=${p.slug}"><b>${nm(i)}</b></a><br><button class="rm" data-r="${k}">Remove</button></div><div style="text-align:right"><div class="qty"><button data-m="${k}" aria-label="Less">−</button><span>${i.q}</span><button data-p="${k}" aria-label="More">+</button></div><div class="price" style="margin-top:6px">${rs(up(i)*i.q)}</div></div></div>`}).join('')}${upsellH(c)}</div>
   <aside class="sum"><h3 style="margin-top:0">Order summary</h3><div><span>Subtotal</span><span>${rs(sub)}</span></div><div><span>Shipping</span><span>Free</span></div><div class="t"><span>Total</span><span>${rs(sub)}</span></div><a class="btn block" href="#/checkout" style="margin-top:14px">Checkout securely</a><p class="note">UPI, cards and net banking accepted${CFG.cod?', and cash on delivery':''}.</p></aside></div></div></section>`;
