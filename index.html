@@ -718,6 +718,72 @@ html body #app .card.ref .chip[data-t=""]{background:#0f766e!important;border-co
 @media(max-width:899px){html body #app .p2ing img{width:100%!important;max-width:100%!important;height:auto!important}}
 @media(max-width:899px){html body #app .p2ing img.p2w{min-width:0!important}}
 @media(max-width:899px){html body #app .wrap.p2>.p2sec{margin-top:0!important;margin-bottom:0!important;padding-top:18px!important;padding-bottom:18px!important}html body #app .wrap.p2>.stack{margin-top:18px!important}}
+/* the pack pictures already cover this */
+html body #app .wrap.p2:has(>.stack img)>.p2sec:has(.p2ing){display:none!important}
+/* phone bottom menu, as on molecularcompany.com */
+#bnav{display:none}
+@media(max-width:899px){
+body.bn #bnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));height:58px;z-index:70;padding:4px;background:#fff6ec;border:1px solid #f0d9c0;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.14)}
+#bnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:999px;color:#b35a00;font-size:11px;font-weight:600;text-decoration:none}
+#bnav a.on{background:#fbe3c8;color:#1d1c1a}
+#bnav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body.bn{padding-bottom:74px}
+body.bn-home #stk{display:none!important}
+body.bn #stk{bottom:74px!important}
+body.bn #hlb{bottom:86px!important}
+body.bn-shop #hlb{bottom:158px!important}
+}
+@media(max-width:899px){html body.bn.bn-shop #stk{bottom:0!important;padding-bottom:74px!important}}
+/* bigger cart picture on phones */
+@media(max-width:600px){
+html body #app .line{grid-template-columns:120px 1fr!important;column-gap:14px;row-gap:10px;align-items:start}
+html body #app .line>img{grid-column:1;grid-row:1/span 2;width:120px!important;height:100%!important;min-height:140px;max-height:170px;object-fit:contain;background:#f6f6f7;border-radius:14px}
+html body #app .line>div{grid-column:2}
+html body #app .line>div:last-child{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+html body #app .line>div:last-child .price{margin-top:0!important}
+}
+/* cart panel */
+html body #dr .dp.kc .dh{display:flex;align-items:center;gap:10px;justify-content:flex-start}
+html body #dr .kc .dh h2{font-size:18px;text-transform:uppercase;letter-spacing:.5px;margin:0;white-space:nowrap}
+#dr .kback{border:0;background:none;font-size:30px;line-height:1;cursor:pointer;padding:0 4px;color:#1d1c1a}
+#dr .kpre{margin-left:auto;background:#e6f5ea;color:#17703a;border-radius:8px;padding:6px 8px;font-size:12px;font-weight:700}
+html body #dr .kc .dbody{background:#f5f5f6;padding:12px}
+#dr .kit{display:grid;grid-template-columns:86px 1fr;gap:6px 12px;background:#fff;border-radius:14px;padding:12px;margin-bottom:10px}
+#dr .kit img{grid-row:1/span 2;width:86px;height:100px;object-fit:contain;border:1px solid #eee;border-radius:10px}
+#dr .knm{font-size:14px;line-height:1.35}
+#dr .kr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#dr .kr strong{margin-left:auto}
+#dr .kr .rm{font-size:12px}
+#dr .kh{font-size:16px;margin:16px 0 8px}
+#dr .krow{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+#dr .kp{flex:0 0 140px;display:flex;flex-direction:column;background:#fff;border:1px solid #ececec;border-radius:14px;padding:8px;scroll-snap-align:start}
+#dr .kp a{text-decoration:none;color:inherit;display:block}
+#dr .kp img{width:100%;height:110px;object-fit:contain}
+#dr .kp b{display:block;font-size:12.5px;line-height:1.3;min-height:33px;margin:6px 0 2px}
+#dr .kp span{font-weight:800;font-size:13px}
+#dr .kp button{margin-top:8px;border:0;border-radius:8px;background:#ffd84d;color:#1d1c1a;font-weight:800;padding:9px;cursor:pointer}
+#dr .ksum{background:#fff;border-radius:14px;padding:12px 14px;margin-top:12px}
+#dr .ksum h3{font-size:16px;margin:0 0 8px}
+#dr .ksum p{display:flex;justify-content:space-between;margin:6px 0;font-size:14px}
+#dr .ksum .kt{border-top:1px solid #eee;padding-top:8px;font-weight:800;font-size:16px}
+#dr .ksave{margin:0 0 10px;text-align:center;color:#17703a;font-weight:700;font-size:13px;background:#eef9f1;border-radius:8px;padding:8px}
+#dr .kgo{display:flex;align-items:center;gap:14px}
+#dr .kgo small{display:block;color:#777}
+#dr .kgo b{font-size:17px;white-space:nowrap}
+#dr .kco{flex:1;text-align:center;background:#a85400;color:#fff;border-radius:10px;padding:15px;font-weight:800;text-decoration:none;box-shadow:2px 3px 0 #1d1c1a}
+/* even cart cards */
+html body #dr .kp b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3;height:2.6em;min-height:0}
+html body #dr .kp span{display:block;white-space:nowrap}
+html body #dr .kp button{margin-top:auto}
+html body #dr .kp a{margin-bottom:0}
+html body #dr .kp>span{margin-bottom:8px}
+html body #dr .kit{grid-template-columns:80px 1fr;align-items:start}
+html body #dr .kit img{width:80px;height:96px}
+html body #dr .kit .kr{flex-wrap:nowrap;gap:8px;align-self:end}
+html body #dr .kit .qty button{width:30px;min-width:30px;height:32px;padding:0}
+html body #dr .kit .qty span{min-width:18px}
+html body #dr .kit .rm{order:1;margin:0;padding:0}
+html body #dr .kit strong{order:2;margin-left:auto;white-space:nowrap}
 </style></head><body><div id="hdrwrap"></div><main id="app"></main><div id="ftrwrap"></div>
 <script>
 /* ===== IMAGE SLOTS =====================================================
@@ -871,7 +937,7 @@ window.SLOTS={hero:'',concern_sun:'',concern_acne:'',concern_glow:'',deal:'',rep
   "rating": null,
   "reviews": 0,
   "tag": "Five actives. Sun, serums and face washes in one kit",
-  "desc": "5 products: SPF 50+ PA++++ Sunscreen (50 g), 10% Vitamin C Serum (30 ml), 10% Niacinamide Serum (30 ml), 2% Salicylic Acid Face Wash (100 g) and Vitamin C Glow Face Wash (100 g).",
+  "desc": "Your whole routine in one kit. Cleanse with the 2% Salicylic Acid and Vitamin C Glow face washes (100 g each). Treat with the 10% Vitamin C serum for glow and the 10% Niacinamide serum for oil and acne control (30 ml each). Protect with the SPF 50+ PA++++ sunscreen (50 g).",
   "images": [
    "assets/3b471dcc7ef1.webp",
    "assets/0132e97b59af.webp",
@@ -1061,7 +1127,7 @@ function closeCart(){const d=$('#dr');if(d)d.remove()}
 function openCart(again){
  closeCart();const c=get(),sub=tot(c),n=c.reduce((a,b)=>a+b.q,0),o=document.createElement('div');o.id='dr';o.className='dr'+(again===true?' again':'');
  const goal=CFG.goal&&c.length?`<div class="goal"><p>${sub>=CFG.goal?'You unlocked '+CFG.goalText:'Add '+rs(CFG.goal-sub)+' more to unlock '+CFG.goalText}</p><div class="bar"><i style="width:${Math.min(100,Math.round(sub/CFG.goal*100))}%"></i></div></div>`:'';
- o.innerHTML=`<div class="dbk" data-x></div><aside class="dp" role="dialog" aria-modal="true" aria-label="Your cart"><div class="dh"><h2>Almost yours (${n})</h2><button class="dx" data-x aria-label="Close cart">×</button></div>${c.length?`<div class="dbody">${goal}${c.map((i,k)=>{const p=find(i.s);return `<div class="dl"><img src="${p.images[0]}" alt=""><div><b>${nm(i)}</b><div class="qty"><button data-dm="${k}" aria-label="Less">−</button><span>${i.q}</span><button data-dp="${k}" aria-label="More">+</button></div></div><div class="dpz">${rs(up(i)*i.q)}<button class="rm" data-dr="${k}">Remove</button></div></div>`}).join('')}${upsellH(c)}</div><div class="df"><div class="dt"><span>Subtotal</span><b>${rs(sub)}</b></div><p class="note">Shipping: Free</p>${CFG.prepaid?`<p class="pre">${CFG.prepaid}</p>`:''}<a class="btn block" href="#/checkout" data-x>Checkout</a><a class="lnk2" href="#/cart" data-x>View full cart</a></div>`:`<div class="dbody"><p class="empty2" style="padding-top:24px"><b>Your cart is empty.</b><br>Popular picks to start with:</p>${['sunscreen-spf-50','vitamin-c-serum','salicylic-acid-face-wash'].map(find).map(t=>`<div class="upi" style="margin:12px 0"><img src="${t.images[0]}" alt=""><div><a href="#/product?p=${t.slug}" data-x><b>${t.name}</b></a><div class="note">${t.variants?'From ':''}${rs(t.price)}</div></div><button class="btn sm" data-ux="${t.slug}">Add</button></div>`).join('')}<a class="btn block" href="#/shop" data-x style="margin-top:12px">Shop all</a></div>`}</aside>`;
+ o.innerHTML=`<div class="dbk" data-x></div><aside class="dp kc" role="dialog" aria-modal="true" aria-label="Your cart"><div class="dh"><button class="kback" data-x aria-label="Close cart">‹</button><h2>Cart (${n})</h2><span class="kpre">✓ Extra 5% off with prepaid</span></div>${c.length?`<div class="dbody">${goal}${c.map((i,k)=>{const p=find(i.s);return `<div class="kit"><img src="${p.images[0]}" alt=""><b class="knm">${nm(i)}</b><div class="kr"><div class="qty"><button data-dm="${k}" aria-label="Less">−</button><span>${i.q}</span><button data-dp="${k}" aria-label="More">+</button></div><strong>${rs(up(i)*i.q)}</strong><button class="rm" data-dr="${k}">Remove</button></div></div>`}).join('')}${(u=>u.includes('data-up')?u:'')(upsellH(c))}${(list=>list.length?`<h3 class="kh">Add to your routine</h3><div class="krow">${list.map(t=>`<div class="kp"><a href="#/product?p=${t.slug}" data-x><img loading="lazy" src="${t.images[0]}" alt=""><b>${t.name.replace(/^Molecular (Encapsulated )?/,'').replace(/^Niacinamide (Sunscreen SPF 50\+).*/,'$1').replace(/,? \d+ ?(g|ml)$/,'')}</b></a><span>${rs(t.price)}${t.variants&&t.variants[0].c>1?' for '+t.variants[0].c:''}</span><button type="button" data-ux="${t.slug}">+ Add</button></div>`).join('')}</div>`:'')(['sunscreen-spf-50','vitamin-c-serum','niacinamide-serum','salicylic-acid-face-wash','vitamin-c-glow-face-wash','molecular-patches'].filter(x=>!c.some(i=>i.s===x)).map(find))}<div class="ksum"><h3>Order summary</h3><p><span>Subtotal</span><span>${rs(sub)}</span></p><p><span>Shipping</span><span>Free</span></p><p class="kt"><span>Total</span><span>${rs(sub)}</span></p></div></div><div class="df"><p class="ksave">✓ Get it for ${rs(sub-ppOff(sub))}: save ${rs(ppOff(sub))} with prepaid</p><div class="kgo"><div><small>Price</small><b>${rs(sub)}</b></div><a class="kco" href="#/checkout" data-x>Checkout ›</a></div></div>`:`<div class="dbody"><p class="empty2" style="padding-top:24px"><b>Your cart is empty.</b><br>Popular picks to start with:</p>${['sunscreen-spf-50','vitamin-c-serum','salicylic-acid-face-wash'].map(find).map(t=>`<div class="upi" style="margin:12px 0"><img src="${t.images[0]}" alt=""><div><a href="#/product?p=${t.slug}" data-x><b>${t.name}</b></a><div class="note">${t.variants?'From ':''}${rs(t.price)}</div></div><button class="btn sm" data-ux="${t.slug}">Add</button></div>`).join('')}<a class="btn block" href="#/shop" data-x style="margin-top:12px">Shop all</a></div>`}</aside>`;
  document.body.appendChild(o);document.body.classList.add('nos');
  const re=()=>openCart(true);
  $$('[data-x]',o).forEach(e=>e.addEventListener('click',()=>{closeCart();document.body.classList.remove('nos')}));
@@ -1439,4 +1505,10 @@ window.addEventListener('hashchange',route);route();
 })();
 </script><script>/* one level-1 heading per page, for screen readers and search */
 new MutationObserver(()=>{const a=document.querySelector('#app')||document.querySelector('main');if(!a||a.querySelector('h1,[aria-level="1"]'))return;const h=a.querySelector('h2');if(h)h.setAttribute('aria-level','1')}).observe(document.body,{childList:true,subtree:true});</script>
+<script>(()=>{const I={home:'<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>',shop:'<path d="M12 3l9 5v9l-9 5-9-5V8zM3 8l9 5 9-5M12 13v9"/>',track:'<path d="M12 22s7-6.5 7-12a7 7 0 10-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',cart:'<path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 016 0v2"/>'};
+const n=document.createElement('nav');n.id='bnav';n.setAttribute('aria-label','Quick links');
+n.innerHTML=[['home','#/','Home'],['shop','#/shop','Shop'],['track','#/track','Track Order'],['cart','#/cart','Cart']].map(([k,h,t])=>`<a data-k="${k}" href="${h}"><svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>${t}</a>`).join('');
+document.body.appendChild(n);
+const upd=()=>{const k=(location.hash.replace(/^#\/?/,'').split('?')[0])||'home',b=document.body.classList;b.toggle('bn',k!=='product'&&k!=='checkout');b.toggle('bn-home',k==='home');b.toggle('bn-shop',k==='shop');n.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.k===k))};
+addEventListener('hashchange',upd);upd()})()</script>
 </body></html>
